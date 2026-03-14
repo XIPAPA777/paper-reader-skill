@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PAPER_TITLE_CN}} — 论文解读</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <style>
+    /* ========== Reset & Base ========== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'STSong', serif;
+      font-size: 11pt;
+      line-height: 2.0;
+      color: #1a1a1a;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ========== Page Layout ========== */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    /* ========== Typography ========== */
+    h1, h2, h3, h4 {
+      font-family: 'Noto Sans SC', 'Source Han Sans SC', 'SimHei', sans-serif;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #111;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-size: 1.3em;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #111;
+    }
+
+    h3 {
+      font-size: 1.1em;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    p {
+      text-indent: 2em;
+      margin-bottom: 12px;
+      text-align: justify;
+      letter-spacing: 0.03em;
+    }
+
+    /* No indent for special paragraphs */
+    .no-indent { text-indent: 0; }
+
+    /* ========== Header Section ========== */
+    .paper-header {
+      text-align: center;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 36px;
+    }
+
+    .paper-header h1 {
+      margin-bottom: 4px;
+    }
+
+    .paper-title-en {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.95em;
+      color: #555;
+      font-style: italic;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
+
+    .paper-meta {
+      font-size: 0.85em;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .paper-meta span { margin: 0 6px; }
+    .paper-meta .sep { color: #ccc; }
+
+    /* ========== TLDR Box ========== */
+    .tldr-box {
+      background: #f7f7f5;
+      border-left: 4px solid #111;
+      padding: 16px 20px;
+      margin: 28px 0;
+      font-size: 1.05em;
+      line-height: 1.8;
+    }
+
+    .tldr-box .label {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-weight: 700;
+      font-size: 0.85em;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #555;
+      display: block;
+      margin-bottom: 4px;
+      text-indent: 0;
+    }
+
+    .tldr-box p {
+      text-indent: 0;
+      margin: 0;
+    }
+
+    /* ========== Paper Overview (章节概览) ========== */
+    .paper-overview {
+      background: #fafafa;
+      border: 1px solid #e5e5e5;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .paper-overview h2 {
+      border-bottom: none;
+      margin-top: 0;
+      padding-bottom: 0;
+      margin-bottom: 12px;
+      font-size: 1.15em;
+    }
+
+    .section-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .section-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed #e0e0e0;
+      line-height: 1.7;
+      text-indent: 0;
+    }
+
+    .section-list li:last-child { border-bottom: none; }
+
+    .section-list .sec-num {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-weight: 700;
+      color: #333;
+      margin-right: 6px;
+    }
+
+    .section-list .sec-title {
+      font-weight: 600;
+    }
+
+    .section-list .sec-desc {
+      color: #555;
+      font-size: 0.92em;
+    }
+
+    /* ========== Figure Styling ========== */
+    .paper-figure {
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    .paper-figure img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #e5e5e5;
+    }
+
+    .paper-figure figcaption {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 0.85em;
+      color: #666;
+      margin-top: 8px;
+      text-indent: 0;
+      line-height: 1.5;
+    }
+
+    /* ========== Table Styling ========== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.9em;
+    }
+
+    thead {
+      background: #f0f0ee;
+    }
+
+    th, td {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      text-align: left;
+      text-indent: 0;
+    }
+
+    th {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
+    /* Highlight best result in table */
+    .best { font-weight: 700; }
+
+    /* ========== Bullet Lists ========== */
+    ul, ol {
+      margin: 12px 0 12px 2em;
+      line-height: 1.8;
+    }
+
+    li {
+      margin-bottom: 4px;
+      text-indent: 0;
+    }
+
+    /* ========== Rating Stars ========== */
+    .rating {
+      font-size: 1.2em;
+      color: #d4a017;
+      letter-spacing: 0.1em;
+    }
+
+    .rating-dim { color: #ddd; }
+
+    /* ========== Info Card ========== */
+    .info-card {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      padding: 20px 24px;
+      margin-top: 40px;
+    }
+
+    .info-card h2 {
+      border-bottom: none;
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 1.1em;
+    }
+
+    .info-card table {
+      margin: 0;
+      border: none;
+    }
+
+    .info-card th {
+      background: none;
+      border: none;
+      border-bottom: 1px solid #eee;
+      width: 100px;
+      color: #888;
+      font-weight: 500;
+      font-size: 0.85em;
+      vertical-align: top;
+    }
+
+    .info-card td {
+      border: none;
+      border-bottom: 1px solid #eee;
+      font-size: 0.9em;
+    }
+
+    .info-card a {
+      color: #1a5276;
+      text-decoration: none;
+    }
+
+    .info-card a:hover { text-decoration: underline; }
+
+    /* ========== Footer ========== */
+    .footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid #ddd;
+      font-size: 0.8em;
+      color: #999;
+      text-align: center;
+      text-indent: 0;
+    }
+
+    /* ========== Print / PDF Optimization ========== */
+    @media print {
+      body { font-size: 10.5pt; }
+      .container { padding: 0; max-width: 100%; }
+      h2 { page-break-after: avoid; }
+      .paper-figure { page-break-inside: avoid; }
+      table { page-break-inside: avoid; }
+      .info-card { page-break-inside: avoid; }
+    }
+
+    @page {
+      size: A4;
+      margin: 20mm;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ====== HEADER ====== -->
+    <div class="paper-header">
+      <h1>{{PAPER_TITLE_CN}}</h1>
+      <div class="paper-title-en">{{PAPER_TITLE_EN}}</div>
+      <div class="paper-meta">
+        <span>{{AUTHORS}}</span>
+        <span class="sep">|</span>
+        <span>{{VENUE_OR_DATE}}</span>
+      </div>
+    </div>
+
+    <!-- ====== TLDR ====== -->
+    <div class="tldr-box">
+      <span class="label">TL;DR</span>
+      <p>{{TLDR_CONTENT}}</p>
+    </div>
+
+    <!-- ====== PAPER OVERVIEW ====== -->
+    <div class="paper-overview">
+      <h2>论文概览</h2>
+      <ul class="section-list">
+        <!-- Repeat for each section of the paper -->
+        <li>
+          <span class="sec-num">&sect; 1</span>
+          <span class="sec-title">Introduction (引言)</span>
+          <span class="sec-desc"> &mdash; {{SECTION_1_SUMMARY}}</span>
+        </li>
+        <li>
+          <span class="sec-num">&sect; 2</span>
+          <span class="sec-title">Related Work (相关工作)</span>
+          <span class="sec-desc"> &mdash; {{SECTION_2_SUMMARY}}</span>
+        </li>
+        <!-- ... more sections ... -->
+      </ul>
+    </div>
+
+    <!-- ====== MAIN CONTENT SECTIONS ====== -->
+
+    <h2>一、研究背景与动机</h2>
+    <p>{{BACKGROUND_CONTENT}}</p>
+
+    <h2>二、核心方法</h2>
+    <p>{{METHOD_CONTENT}}</p>
+
+    <!-- Paper figure example -->
+    <figure class="paper-figure">
+      <img src="data:image/png;base64,{{FIGURE_BASE64}}" alt="{{FIGURE_ALT}}">
+      <figcaption>{{FIGURE_CAPTION}}</figcaption>
+    </figure>
+
+    <h2>三、实验结果</h2>
+    <p>{{EXPERIMENT_INTRO}}</p>
+
+    <!-- Results table example -->
+    <table>
+      <thead>
+        <tr>
+          <th>方法</th>
+          <th>指标1</th>
+          <th>指标2</th>
+          <th>指标3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Baseline A</td>
+          <td>85.2</td>
+          <td>72.1</td>
+          <td>91.0</td>
+        </tr>
+        <tr>
+          <td><span class="best">本文方法</span></td>
+          <td><span class="best">92.3</span></td>
+          <td><span class="best">81.7</span></td>
+          <td><span class="best">95.4</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>四、创新点与局限性</h2>
+    <h3>主要创新</h3>
+    <ul>
+      <li>{{INNOVATION_1}}</li>
+      <li>{{INNOVATION_2}}</li>
+    </ul>
+    <h3>局限性</h3>
+    <ul>
+      <li>{{LIMITATION_1}}</li>
+      <li>{{LIMITATION_2}}</li>
+    </ul>
+
+    <h2>五、综合评价</h2>
+    <p class="no-indent">
+      <strong>推荐指数：</strong>
+      <span class="rating">&#9733;&#9733;&#9733;&#9733;</span><span class="rating rating-dim">&#9733;</span>
+    </p>
+    <p class="no-indent"><strong>适合阅读人群：</strong>{{TARGET_AUDIENCE}}</p>
+    <p class="no-indent"><strong>一句话推荐：</strong>{{RECOMMENDATION}}</p>
+
+    <!-- ====== INFO CARD ====== -->
+    <div class="info-card">
+      <h2>论文信息</h2>
+      <table>
+        <tr><th>原文链接</th><td><a href="{{PAPER_URL}}">{{PAPER_URL}}</a></td></tr>
+        <tr><th>代码仓库</th><td>{{CODE_REPO}}</td></tr>
+        <tr><th>关键词</th><td>{{KEYWORDS}}</td></tr>
+        <tr><th>引用数</th><td>{{CITATION_COUNT}}</td></tr>
+        <tr><th>所属领域</th><td>{{FIELDS}}</td></tr>
+      </table>
+    </div>
+
+    <!-- ====== FOOTER ====== -->
+    <div class="footer">
+      本文由 Paper Reader Skill 自动生成 · {{GENERATION_DATE}}
+    </div>
+
+  </div>
+</body>
+</html>
